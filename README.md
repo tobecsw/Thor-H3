@@ -87,5 +87,5 @@ The clone commands fetch adapter source, not the complete runtime, upstream appl
 
 [NVIDIA CUDA](https://developer.nvidia.com/cuda-downloads) · [NVIDIA cuDNN](https://developer.nvidia.com/cudnn) · [Tela](https://github.com/sfumato-ai/tela) · [Tela-H3-Studio](https://github.com/panxxpan/Tela-H3-Studio)
 
-当前仓库及三件套均为私有；需要授权访问。上游许可与署名独立保留，自主代码公开许可待定。验收基于一台实际 Thor-U；尚未在第二台空白设备完成完整复现，未验证全部工作流或能耗。
-The hub and all three repositories are private. Authorized access is required; upstream licenses and attribution remain applicable and independent-code public licensing is undecided. Results are from one existing Thor-U. Fresh installation on a second board, every workflow and energy use have not been validated.
+本仓库及三件套公开可见；不分发模型权重。上游许可与署名独立保留，自主代码公开许可待定。验收基于一台实际 Thor-U；尚未在第二台空白设备完成完整复现，未验证全部工作流或能耗。
+The hub and all three repositories are publicly visible. No model weights are distributed; upstream licenses and attribution remain applicable and independent-code public licensing is undecided. Results are from one existing Thor-U. Fresh installation on a second board, every workflow and energy use have not been validated.
