@@ -1,5 +1,9 @@
 # Thor-H3
 
+**NVIDIA Thor 专版 · tobecsw · 专版适配与优化**
+
+v0.2.0 NAS 源码候选 · Studio 0.5.2 / Tela 0.5.22 / Comfy-Org NVFP4 AWQ。按层加载须单独应用 Thor-Tela 的 experiments/awq-stream 补丁并显式开启。下方 v0.1.0 记录保留用于复现。
+
 **极简维护 · 能力解锁 · 性能调优**
 **Minimal Maintenance · Capability Unlocking · Performance Tuning**
 
@@ -82,6 +86,10 @@ Follow the **[complete bilingual setup guide](https://github.com/tobecsw/Thor-Fo
 5. Maintain each layer independently, validating affected paths when upstream changes.
 
 The clone commands fetch adapter source, not the complete runtime, upstream applications or model weights. Use actual local paths from the guide. Do not overwrite a working production environment. Release tags are reproducibility references, not permanent upgrade locks.
+
+## 致谢 / Acknowledgments
+
+感谢 Sfumato AI（Tela）、Shawll / @panxxpan（Tela-H3-Studio）、@tu95（Pico Thor）、@promisezackr（Thor-U 研究参考）、NVIDIA、MiniMaxAI、Qwen、Comfy-Org，以及零亂提供的 AWQ 选型与实测经验。上游权利与许可不变。
 
 ## Upstream / 来源与许可
 
