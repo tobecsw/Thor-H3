@@ -1,5 +1,7 @@
 # Thor-H3
 
+Studio 0.5.3 · [Thor-Tela v0.5.24](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.5.24) 预发布版。使用 Thor-Studio 外置适配器检查签名并手动升级。已完成编译、板端自检和隔离回退测试，视频生成待验收。
+
 **NVIDIA Thor 专版 · tobecsw · 专版适配与优化**
 
 v0.2.0 NAS 源码候选 · Studio 0.5.2 / Tela 0.5.22 / Comfy-Org NVFP4 AWQ。按层加载须单独应用 Thor-Tela 的 experiments/awq-stream 补丁并显式开启。下方 v0.1.0 记录保留用于复现。
