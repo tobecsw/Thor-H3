@@ -1,10 +1,12 @@
 # Thor-H3
 
-Studio 0.5.3 · [Thor-Tela v0.5.24](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.5.24) 预发布版。使用 Thor-Studio 外置适配器检查签名并手动升级。已完成编译、板端自检和隔离回退测试，视频生成待验收。
+**当前本机正式生产：Studio 0.5.9 + Thor-Tela 0.6.1 R3。** Foundation最新稳定v0.1.0兼容底座不变；实际生产56帧、原生手动升级/回退与无GPU全新目录安装启动均验收。原公共0.5.24/0.5.25为历史签名版本。
+
+[Thor-Tela 0.6.1 R3](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.6.1-r3) · [Thor-Studio 0.5.9 R3](https://github.com/tobecsw/Thor-Studio/releases/tag/v0.5.9-r3) · [安装 / Setup](https://github.com/tobecsw/Thor-Foundation/blob/main/GETTING-STARTED.md)
 
 **NVIDIA Thor 专版 · tobecsw · 专版适配与优化**
 
-v0.2.0 NAS 源码候选 · Studio 0.5.2 / Tela 0.5.22 / Comfy-Org NVFP4 AWQ。按层加载须单独应用 Thor-Tela 的 experiments/awq-stream 补丁并显式开启。下方 v0.1.0 记录保留用于复现。
+历史 v0.2.0 NAS 源码候选 · Studio 0.5.2 / Tela 0.5.22 / Comfy-Org NVFP4 AWQ。按层加载须单独应用 Thor-Tela 的 experiments/awq-stream 补丁并显式开启。下方 v0.1.0 记录保留用于复现。
 
 **极简维护 · 能力解锁 · 性能调优**
 **Minimal Maintenance · Capability Unlocking · Performance Tuning**
@@ -44,17 +46,17 @@ flowchart TD
 **[完整部署教程（中文＋English）](https://github.com/tobecsw/Thor-Foundation/blob/main/GETTING-STARTED.md)** 是唯一完整维护的部署指南。按以下顺序操作：
 
 1. 准备已有兼容 Linux、GPU 驱动、大页池及官方运行库，按指南取得 H3 模型资产和编译依赖。
-2. 克隆下方三仓库，先复现已验收的 v0.1.0。
-3. Foundation 环境预检；Tela 隔离编译及 doctor 检查。
+2. 克隆下方三仓库，按下方版本配对使用。
+3. Foundation 环境预检；签名 R3 成品或隔离编译候选，以及 doctor 检查。
 4. Studio 接入 Tela，启动本地网页导演台，生成短视频进行验收。
 5. 三层分别跟踪上游更新，只有受影响的路径需要重新验收。
 
 ```bash
 mkdir -p "$HOME/thor-stack"
 cd "$HOME/thor-stack"
-git clone --branch v0.1.0 https://github.com/tobecsw/Thor-Foundation.git
-git clone --branch v0.1.0 https://github.com/tobecsw/Thor-Tela.git
-git clone --branch v0.1.0 https://github.com/tobecsw/Thor-Studio.git
+git clone --branch main https://github.com/tobecsw/Thor-Foundation.git
+git clone --branch v0.6.1-r3 https://github.com/tobecsw/Thor-Tela.git
+git clone --branch v0.5.9-r3 https://github.com/tobecsw/Thor-Studio.git
 ```
 
 这些命令只获取适配源码，之后仍须按完整指南配置实际路径、合法取得 NVIDIA 运行库、上游 Tela/Studio、权重及依赖。本地已有生产环境不要直接覆盖。三个标签用于复现，不是长期版本锁。
@@ -82,7 +84,7 @@ Thor-H3 is the unified landing page for an H3 video generation stack on NVIDIA T
 Follow the **[complete bilingual setup guide](https://github.com/tobecsw/Thor-Foundation/blob/main/GETTING-STARTED.md)** as the single maintained installation guide.
 
 1. Prepare compatible existing Linux, GPU driver, huge-page pool, authorized vendor libraries, build tools and H3 assets.
-2. Clone the three repositories using the commands above to reproduce v0.1.0.
+2. Clone the current version pair using the commands above.
 3. Run Foundation preflight, build Tela in isolation, and check doctor.
 4. Connect native Studio, launch the local web UI and validate a short render.
 5. Maintain each layer independently, validating affected paths when upstream changes.
@@ -99,3 +101,8 @@ The clone commands fetch adapter source, not the complete runtime, upstream appl
 
 本仓库及三件套公开可见；不分发模型权重。上游许可与署名独立保留，自主代码公开许可待定。验收基于一台实际 Thor-U；尚未在第二台空白设备完成完整复现，未验证全部工作流或能耗。
 The hub and all three repositories are publicly visible. No model weights are distributed; upstream licenses and attribution remain applicable and independent-code public licensing is undecided. Results are from one existing Thor-U. Fresh installation on a second board, every workflow and energy use have not been validated.
+
+
+## 2026-12-30 本机验收 / Local acceptance
+
+Foundation v0.1.0 latest stable unchanged, Tela 0.6.1 R3 and official Studio 0.5.9 live validated; [外置补丁功能与回归清单 / Patch and regression manifest](PATCH-MANIFEST.md). Existing users update the paired external launcher first and then manually upgrade. For R3 use explicit paired release tags; older numeric-only updaters intentionally do not discover R3.
