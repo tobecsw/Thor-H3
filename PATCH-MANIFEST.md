@@ -6,8 +6,8 @@
 
 | 组件 | 原/当前实际版本 | 来源与范围 |
 |---|---|---|
-| Foundation | v0.1.0 最新稳定，main af482e8；CUDA13.5.1不变 | 5bef0304；CUDA/cuBLAS/cuDNN与便携预检，非驱动升级 |
-| Tela | 0.5.24→0.6.1 R3本机生产 | sfumato-ai f606750be9eb8a3dc5a6f14f314ebca2c767b374；外置17文件补丁 |
+| Foundation | v0.1.0 最新稳定，CUDA13.5.1不变 | 5bef0304；CUDA/cuBLAS/cuDNN与便携预检，非驱动升级 |
+| Tela | 0.5.24→0.6.1 R3→0.6.2 R4本机生产 | sfumato-ai b714e2419016fe2b7475c354fcfda447cc5d67bd；外置18文件补丁，R3旧17文件 |
 | Studio | 0.5.3→0.5.9本机生产 | panxxpan a3651505c37ac86157089c3cf2c24eb6938e0e4b；官方发布ZIP完整性95/95 |
 
 ## 功能→补丁→验收→回退（2026-12-30）
@@ -24,4 +24,19 @@
 | 标识、原功能、输出 | 外置 extension/features/runtime_hooks，原生UI完整性/产物管理与独立设备Dashboard | 0.5.9 | 实际官方作者/免费声明、tobecsw脚本服务200、原配置和输出目录链接一致；本机私有Dashboard/背景/透明度文件不变 | 原外置适配及原用户数据；不声称公开repo包含私有Dashboard |
 | 新安装和既有用户 | 三repo原部署/外置bridge、独立Tela runtime、明确版本和签名 | Foundation稳定、Tela R3、Studio0.5.9 | 本机实装升级已验；无GPU隔离全新目录从真实新版ZIP/paired portable启动验收通过，旧launcher拒绝且40GiB默认/完整性/品牌通过。第二裸机实渲染未测 | 禁止后台自动发布/自动升级，签名/发布需明确批准 |
 
-Explicit paired releases: [Thor-Tela 0.6.1 R3](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.6.1-r3) and [Thor-Studio 0.5.9 R3](https://github.com/tobecsw/Thor-Studio/releases/tag/v0.5.9-r3). Existing users must manually update the external adapter and paired launcher before manually checking the signed engine channel. New users should follow the Foundation setup guide and the exact signed release pair; first-run cache/spill space is required. The public adapter should fail closed for an incompatible R3 launcher. A second bare-device acceptance or cross-request GPU-resident media server has not been demonstrated.
+Historical paired releases: [Thor-Tela 0.6.1 R3](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.6.1-r3) and [Thor-Studio 0.5.9 R3](https://github.com/tobecsw/Thor-Studio/releases/tag/v0.5.9-r3). Existing users must manually update the external adapter and paired launcher before manually checking the signed engine channel. New users should follow the Foundation setup guide and the exact signed release pair; first-run cache/spill space is required. The public adapter should fail closed for an incompatible R3 launcher. A second bare-device acceptance or cross-request GPU-resident media server has not been demonstrated.
+
+## 历次外置适配沿革 / Revisions and retained evidence
+
+| 修订 | 真实功能与范围 | 验收和状态 | 后续回归 / 回退 |
+|---|---|---|---|
+| 原始适配与 0.5.24 基线 | SM110a 架构/硬件门禁；外置 CMake 工具链、cuBLASLt INT8、cuDNN SDPA、DiT gate/epilogue、条件启用 NVFP4 文本；合成媒体任务双锁和安全目录；原生 Studio 的外置桥 | 已有正式 0.5.24 签名与 Studio 0.5.3 生产基线；保留旧标签、补丁和真实实现，未把各项实验标为生产 | 后续发行做完整原版树重放、ABI5/CC110、匹配 recipe/音视频与手动切换/回退 |
+| 0.6.1 R1 | 初次上游 0.6.1 适配与 DRIVE 物理/逻辑 GPU 分账候选（capacity/heap） | 隔离构建 SHA 8319b9c7…，29 项模拟 admission 核对；真实 56 帧出现物理 GPU 分配 OOM；未签名、未上线 | 保留失败样本与普通 RAM/物理 CUDA 保护，不启用无界绕过 |
+| 0.6.1 R2 | 修正分账与普通 RAM headroom，继续用实际 CUDA/堆约束 | 隔离 SHA 06fc1bcb…，40 GiB/56 帧完成 45.59s，但最低普通 RAM 2470 MiB（低于 2500）；36 GiB 一次 45.61s、2504 MiB；未作为稳定发布 | 与 R3 改善对照；继续验证 audio decoder 一次生命周期及时释放，不把边缘数值当余量 |
+| 0.6.1 R3 | 保留 R1/R2 分账、增加 one-shot audio decoder 释放；配套严格引擎/launcher SHA，外置官方 Studio v0.5.9 更新和 rollback launcher 预检 | SHA 4937d5f4…；36/38/40/45GiB 逻辑档位真实验证，40/45 的 56+124 帧同解码 A/V；45 不快，保守日用 40。真实生产 56 帧 44.27s、普通 RAM 2620 MiB、峰值22.902 GiB；新版签名、回退后再次升级均通过。任务内 50/50 DiT 常驻并退出正确释放，跨任务只主张缓存复用 | 保留公开签名 v0.6.1-r3、Studio v0.5.9-r3；原配套适配器为回退，旧 numeric 客户端不误发现专用 tag |
+| 0.6.2 R4 已验生产 | 原版官方 v0.6.2 b714e241…，完整 1335 项树；重新适配 18 文件（原 GPU profile 支持判断迁移到 profile_host.cpp），保留 14 个原差异及三处新上游冲突的合并，不退掉上游内存/step-cache/serve v2 功能；保留外置原 CMake/CUDA 13.5.1 与 R3 保护 | 真实源码重放与反向还原、SM110 host capability 纯 CPU 测试通过；完整实际SM110a编译、便携无RPATH ABI5、56帧实际渲染与原生手动生产上线通过；50/50任务内驻留、0流式、Graph ON、峰22.902GiB、普通RAM最低2507MiB，A/V解码SHA与R3一致；新装门禁真实通过。不把原R3矩阵视作0.6.2实测 | R3 完整签名包和旧配套保留；R4 签名与新旧适配门禁已真实验证，旧R3回退指针保留；不开自动升级。新 serve v2 不等同已验跨任务 GPU 常驻 |
+| Studio 0.5.9 R4 X99 外置适配 | 显式配置 THOR_X99_LLM_BASE 才允许单一可信 RFC1918 IPv4:8080/v1 无Key；local-resident hidden 别名不附切模控制头，显式模型必须 resident-only；剥离凭据、禁代理/重定向；文本不能处理图像 | 管理设备真实 GUI 拉取 3 个模型（含隐藏 resident 别名、Qwen、Nano）HTTP200；其它无Key公网 provider 实际400，官方 source integrity95/95不变。公开版本默认未启用；实际依赖下7个不安全 endpoint 全拒、mock GET/POST、外部原鉴权、文本拒图、零真实POST验证 | 禁止把公开包配置为私人地址、默认不开功能、不切用户模型、不自启Pico；取消该环境项即还原原生 API key 行为；保留既有签名/外置回退包 |
+
+## R4 本次优化与边界 / R4 current release
+
+[Thor-Tela 0.6.2 R4](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.6.2-r4) · [Thor-Studio 0.5.9 R4](https://github.com/tobecsw/Thor-Studio/releases/tag/v0.5.9-r4). 0.6.2 upstream contributes step-cache/window budgeting, unified host budgeting and serve v2; downstream replays the external 18-file adaptation, not a giant fork. Actual downstream synthetic 768×448/56f/seed42/INT8 audio run: native core44.02s, final completion sample46.48s (not faster than R3 on this single check), A/V decode exact against R3, 50/50 DiT resident with zero streamed blocks, CUDA Graph on; peak22.902GiB, minimum ordinary RAM2507MiB (only 7MiB above guard), max60.5°C, zero swap/spill, hugepages all returned. The exact pool-related compile macro and paired launcher gate are verified, but the dedicated-ledger printf sentinel was not present in that completed run; do not infer that internal branch solely from output. R4 45GiB/124f, arbitrary resolutions, second physical board, serve-v2 cross-request residency and power were not retested. Real native manual upgrade preserves R3 signed rollback pointer, Studio 0.5.9 source integrity, X99 resident-only opt-in and old configuration. New signed package/old pair rejection/fresh new paired no-GPU installation and UI passed. User-operated model switching remains manual.
