@@ -1,5 +1,7 @@
 # Thor-H3
 
+
+**R5 外置修订 / R5 external revision:** [Tela launcher R5](https://github.com/tobecsw/Thor-Tela/releases/tag/adapter-v0.6.2-r5) · [Studio R5](https://github.com/tobecsw/Thor-Studio/releases/tag/v0.5.9-r5) · [existing signed engine R4](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.6.2-r4). Engine/Studio upstream version and Foundation unchanged. Manual paired upgrade, not a new binary.
 **当前本机正式生产：Studio 0.5.9 R4外置适配 + Thor-Tela 0.6.2 R4。** Foundation最新稳定v0.1.0兼容底座不变；R4隔离真实56帧与R3音视频一致、原生生产手动升级及R3回退指针、无GPU同签名包全新目录启动均验收；R3历史回退实际测试保留。原公共0.5.24/0.5.25为历史签名版本。
 
 [Thor-Tela 0.6.2 R4](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.6.2-r4) · [Thor-Studio 0.5.9 R4](https://github.com/tobecsw/Thor-Studio/releases/tag/v0.5.9-r4) · [安装 / Setup](https://github.com/tobecsw/Thor-Foundation/blob/main/GETTING-STARTED.md)
@@ -55,8 +57,8 @@ flowchart TD
 mkdir -p "$HOME/thor-stack"
 cd "$HOME/thor-stack"
 git clone --branch main https://github.com/tobecsw/Thor-Foundation.git
-git clone --branch v0.6.2-r4 https://github.com/tobecsw/Thor-Tela.git
-git clone --branch v0.5.9-r4 https://github.com/tobecsw/Thor-Studio.git
+git clone --branch adapter-v0.6.2-r5 https://github.com/tobecsw/Thor-Tela.git
+git clone --branch v0.5.9-r5 https://github.com/tobecsw/Thor-Studio.git
 ```
 
 这些命令只获取适配源码，之后仍须按完整指南配置实际路径、合法取得 NVIDIA 运行库、上游 Tela/Studio、权重及依赖。本地已有生产环境不要直接覆盖。三个标签用于复现，不是长期版本锁。
