@@ -2,7 +2,7 @@
 
 **NVIDIA THOR-U · 完整本地AI创作平台 / Complete local AI creation platform.** 从原生基础环境、H3引擎到可视化Studio，把模型部署、快速成片、生图、视觉交互、资源管理和维护连成一条工作流。
 
-**2026-12-31 最新源码与实机 / Latest source and hardware validation:** Tela 0.6.3 主DiT与文本弹性双常驻，热成片 **54.247 s**，连续生图 **13.548 s**。 [唯一性能基线 / Benchmark](https://github.com/tobecsw/Thor-Tela/blob/main/BENCHMARK.md) · [安装 / Setup](https://github.com/tobecsw/Thor-Foundation/blob/main/GETTING-STARTED.md).
+**2026-12-31 最新源码与实机 / Latest source and hardware validation:** Tela 0.6.3 主DiT与文本弹性双常驻，热成片 **54.247 s**，连续1024²/2步生图 **13.548 s**。 [唯一性能基线 / Benchmark](https://github.com/tobecsw/Thor-Tela/blob/main/BENCHMARK.md) · [安装 / Setup](https://github.com/tobecsw/Thor-Foundation/blob/main/GETTING-STARTED.md).
 
 - **原生加速 / Native performance:** 上游 Tela、SM110a、INT8 DiT、cuDNN/cuBLASLt 快路径和受控跨任务常驻。
 - **创作 / Create:** 静图、视频、立体声音轨与参考图，日常单次采样，超分/二采按需使用。
@@ -72,11 +72,11 @@ flowchart TD
 mkdir -p "$HOME/thor-stack"
 cd "$HOME/thor-stack"
 git clone --branch main https://github.com/tobecsw/Thor-Foundation.git
-git clone --branch adapter-v0.6.2-r5 https://github.com/tobecsw/Thor-Tela.git
-git clone --branch v0.5.9-r5 https://github.com/tobecsw/Thor-Studio.git
+git clone --branch main https://github.com/tobecsw/Thor-Tela.git
+git clone --branch main https://github.com/tobecsw/Thor-Studio.git
 ```
 
-这些命令只获取适配源码，之后仍须按完整指南配置实际路径、合法取得 NVIDIA 运行库、上游 Tela/Studio、权重及依赖。本地已有生产环境不要直接覆盖。三个标签用于复现，不是长期版本锁。
+这些命令只获取适配源码，之后仍须按完整指南配置实际路径、合法取得 NVIDIA 运行库、上游 Tela/Studio、权重及依赖。本地已有生产环境不要直接覆盖。最新版0.6.3按 [固定外置源码补丁](https://github.com/tobecsw/Thor-Tela/blob/main/ELASTIC-RESIDENCY.md) 和 [配套原生Studio](https://github.com/tobecsw/Thor-Studio/tree/main/studio/native-residency) 构建及资格验证。历史已发行R4/R5配对见完整部署指南，不是长期版本锁。
 
 ## English
 
@@ -106,7 +106,7 @@ Follow the **[complete bilingual setup guide](https://github.com/tobecsw/Thor-Fo
 4. Connect native Studio, launch the local web UI and validate a short render.
 5. Maintain each layer independently, validating affected paths when upstream changes.
 
-The clone commands fetch adapter source, not the complete runtime, upstream applications or model weights. Use actual local paths from the guide. Do not overwrite a working production environment. Release tags are reproducibility references, not permanent upgrade locks.
+The clone commands fetch adapter source, not the complete runtime, upstream applications or model weights. Use actual local paths from the guide. Do not overwrite a working production environment. Use the current pinned 0.6.3 external patches and the matching Studio guide for source builds. The published R4/R5 tags remain the historical installation path.
 
 ## 致谢 / Acknowledgments
 
