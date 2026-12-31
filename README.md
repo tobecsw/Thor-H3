@@ -1,14 +1,27 @@
 # Thor-H3
 
+**NVIDIA THOR-U · 完整本地AI创作平台 / Complete local AI creation platform.** 从原生基础环境、H3引擎到可视化Studio，把模型部署、快速成片、生图、视觉交互、资源管理和维护连成一条工作流。
 
-**R5 外置修订 / R5 external revision:** [Tela launcher R5](https://github.com/tobecsw/Thor-Tela/releases/tag/adapter-v0.6.2-r5) · [Studio R5](https://github.com/tobecsw/Thor-Studio/releases/tag/v0.5.9-r5) · [existing signed engine R4](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.6.2-r4). Engine/Studio upstream version and Foundation unchanged. Manual paired upgrade, not a new binary.
-**当前本机正式生产：Studio 0.5.9 R4外置适配 + Thor-Tela 0.6.2 R4。** Foundation最新稳定v0.1.0兼容底座不变；R4隔离真实56帧与R3音视频一致、原生生产手动升级及R3回退指针、无GPU同签名包全新目录启动均验收；R3历史回退实际测试保留。原公共0.5.24/0.5.25为历史签名版本。
+**2026-12-31 最新源码与实机 / Latest source and hardware validation:** Tela 0.6.3 主DiT与文本弹性双常驻，热成片 **54.247 s**，连续生图 **13.548 s**。 [唯一性能基线 / Benchmark](https://github.com/tobecsw/Thor-Tela/blob/main/BENCHMARK.md) · [安装 / Setup](https://github.com/tobecsw/Thor-Foundation/blob/main/GETTING-STARTED.md).
 
-[Thor-Tela 0.6.2 R4](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.6.2-r4) · [Thor-Studio 0.5.9 R4](https://github.com/tobecsw/Thor-Studio/releases/tag/v0.5.9-r4) · [安装 / Setup](https://github.com/tobecsw/Thor-Foundation/blob/main/GETTING-STARTED.md)
+- **原生加速 / Native performance:** 上游 Tela、SM110a、INT8 DiT、cuDNN/cuBLASLt 快路径和受控跨任务常驻。
+- **创作 / Create:** 静图、视频、立体声音轨与参考图，日常单次采样，超分/二采按需使用。
+- **运维 / Operate:** GPU大页池与普通RAM独立监控，温度/资源保护，Pico/Media受控切换。
+- **接入 / Connect:** Studio视觉帮写与本地模型入口。
+- **维护 / Maintain:** 上游源码＋独立补丁、签名版本、手动更新、单版回退。
 
-**NVIDIA Thor 专版 · tobecsw · 专版适配与优化**
+公开历史配对保留：[Tela R4](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.6.2-r4) · [Studio R5](https://github.com/tobecsw/Thor-Studio/releases/tag/v0.5.9-r5).
 
-历史 v0.2.0 NAS 源码候选 · Studio 0.5.2 / Tela 0.5.22 / Comfy-Org NVFP4 AWQ。按层加载须单独应用 Thor-Tela 的 experiments/awq-stream 补丁并显式开启。下方 v0.1.0 记录保留用于复现。
+## 版本演进 / Version evolution
+
+| 日期 / Date | 版本 / Version or source | 主要进展 / Highlights |
+|---|---|---|
+| 2026-12-31 | [Latest source / 最新源码](https://github.com/tobecsw/Thor-Tela/blob/main/ELASTIC-RESIDENCY.md) | 双常驻与跨层性能基线 / Elastic residency and integrated benchmark |
+| 2026-12-31 | [Native Serve](https://github.com/tobecsw/Thor-H3/commit/fefe76037db6bc8125eeba093b2873c4c6e37ea8) | 原生常驻体系 / integrated validation |
+| 2026-12-30 | [R5 external stack](https://github.com/tobecsw/Thor-H3/commit/6bfef86fb9756d62a98e8b43db8381a4382ae407) | R3–R5配套演进 / coordinated evolution |
+| 2026-12-18 | [0.5.24 + 0.5.3](https://github.com/tobecsw/Thor-H3/commit/d5b95831d04bcca73b39485c07031af2d5f8a537) | 原生视频创作预览 / Native preview |
+| 2026-12-13 | [Project hub](https://github.com/tobecsw/Thor-H3/commit/63757f7597698496d99ed3c9850b629279101854) | 统一项目入口 / Unified three-layer hub |
+
 
 **极简维护 · 能力解锁 · 性能调优**
 **Minimal Maintenance · Capability Unlocking · Performance Tuning**
@@ -35,7 +48,7 @@ flowchart TD
 | [Thor-Tela](https://github.com/tobecsw/Thor-Tela) | Tela 原生 H3 引擎的 SM110a 适配、构建与性能优化 | 底座＋命令行推理 |
 | [Thor-Studio](https://github.com/tobecsw/Thor-Studio) | 原生导演台、工作流、模型及产物管理、外置更新桥接 | 完整三件套网页生成 |
 
-### 目前效果（v0.1.0）
+### 历史验收（v0.1.0）
 
 - 三仓库独立测试 24/24 通过。
 - Tela 全量构建及链接通过，耗时 780.66 秒。
