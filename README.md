@@ -78,7 +78,7 @@ flowchart TD
 
 1. 准备已有兼容 Linux、GPU 驱动、大页池及官方运行库，按指南取得 H3 模型资产和编译依赖。
 2. 克隆下方三仓库，按下方版本配对使用。
-3. Foundation 环境预检；签名 R4 成品或隔离编译候选，以及 doctor 检查。
+3. 运行 Foundation 环境预检；优先使用 [Tela 0.6.3 R6 正式签名 ARM64/SM110a 预编译包](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.6.3-r6)，按部署指南校验签名、SHA256 和 doctor；也可选固定外置补丁隔离源码编译。
 4. Studio 接入 Tela，启动本地网页导演台，生成短视频进行验收。
 5. 三层分别跟踪上游更新，只有受影响的路径需要重新验收。
 
@@ -116,7 +116,7 @@ Follow the **[complete bilingual setup guide](https://github.com/tobecsw/Thor-Fo
 
 1. Prepare compatible existing Linux, GPU driver, huge-page pool, authorized vendor libraries, build tools and H3 assets.
 2. Clone the current version pair using the commands above.
-3. Run Foundation preflight, build Tela in isolation, and check doctor.
+3. Run Foundation preflight, install the [signed Tela 0.6.3 R6 prebuilt ARM64/SM110a package](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.6.3-r6), and verify the signature, SHA256 and doctor as described in the setup guide; a pinned isolated source build is also available.
 4. Connect native Studio, launch the local web UI and validate a short render.
 5. Maintain each layer independently, validating affected paths when upstream changes.
 
