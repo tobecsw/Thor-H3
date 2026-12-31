@@ -12,10 +12,14 @@
 
 公开历史配对保留：[Tela R4](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.6.2-r4) · [Studio R5](https://github.com/tobecsw/Thor-Studio/releases/tag/v0.5.9-r5).
 
+
+**官方 AWQ 新里程碑 / Official NVFP4 AWQ verified (2026-12-31):** 原生55.270秒热成片（768×448/124f/8步/立体声），主DiT与文本各50层常驻。/ 55.270 s warm video, full dual 50-layer residency. [性能基线 / Benchmark](https://github.com/tobecsw/Thor-Tela/blob/main/BENCHMARK.md#official-nvfp4-awq--%E5%AE%98%E6%96%B9-awq-%E5%AE%9E%E6%9C%BA%E9%AA%8C%E6%94%B6) · [官方下载 / Model sources](https://github.com/tobecsw/Thor-Foundation/blob/main/GETTING-STARTED.md#%E6%8E%A8%E8%8D%90%E6%9D%83%E9%87%8D--recommended-model-assets).
+
 ## 版本演进 / Version evolution
 
 | 日期 / Date | 版本 / Version or source | 主要进展 / Highlights |
 |---|---|---|
+| 2026-12-31 | [官方AWQ验收 / Official AWQ](https://github.com/tobecsw/Thor-Tela/blob/main/BENCHMARK.md#official-nvfp4-awq--%E5%AE%98%E6%96%B9-awq-%E5%AE%9E%E6%9C%BA%E9%AA%8C%E6%94%B6) | 官方权重真实生成 / Official weight generation · 55.270 s warm |
 | 2026-12-31 | [Latest source / 最新源码](https://github.com/tobecsw/Thor-Tela/blob/main/ELASTIC-RESIDENCY.md) | 双常驻与跨层性能基线 / Elastic residency and integrated benchmark · [实测 / Measured](https://github.com/tobecsw/Thor-Tela/blob/main/BENCHMARK.md) |
 | 2026-12-31 | [Native Serve](https://github.com/tobecsw/Thor-H3/commit/fefe76037db6bc8125eeba093b2873c4c6e37ea8) | 原生常驻体系 / integrated validation |
 | 2026-12-30 | [R5 external stack](https://github.com/tobecsw/Thor-H3/commit/6bfef86fb9756d62a98e8b43db8381a4382ae407) | R3–R5配套演进 / coordinated evolution |
