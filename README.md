@@ -1,5 +1,8 @@
 # Thor-H3
 
+**[下载正式发行 / Download Tela 0.6.3 R6](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.6.3-r6)** ? [ARM64 SM110a package](https://github.com/tobecsw/Thor-Tela/releases/download/v0.6.3-r6/Thor-Tela-v0.6.3-linux-aarch64-sm110a.tar.gz) ? [安装指南 / Setup](https://github.com/tobecsw/Thor-Foundation/blob/main/GETTING-STARTED.md) ? [源码构建 / Source build](https://github.com/tobecsw/Thor-Tela/blob/main/ELASTIC-RESIDENCY.md).
+
+
 **NVIDIA THOR-U · 完整本地AI创作平台 / Complete local AI creation platform.** 从原生基础环境、H3引擎到可视化Studio，把模型部署、快速成片、生图、视觉交互、资源管理和维护连成一条工作流。
 
 **2026-12-31 最新源码与实机 / Latest source and hardware validation:** Tela 0.6.3 主DiT与文本弹性双常驻，热成片 **54.247 s**，连续1024²/2步生图 **13.548 s**。 [唯一性能基线 / Benchmark](https://github.com/tobecsw/Thor-Tela/blob/main/BENCHMARK.md) · [安装 / Setup](https://github.com/tobecsw/Thor-Foundation/blob/main/GETTING-STARTED.md).
@@ -19,6 +22,7 @@
 
 | 日期 / Date | 版本 / Version or source | 主要进展 / Highlights |
 |---|---|---|
+| 2026-12-31 | [Tela 0.6.3 R6 signed release](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.6.3-r6) | 正式签名发行、预编译 SM110a、配套更新与回退 / Signed prebuilt engine and paired update/rollback |
 | 2026-12-31 | [官方AWQ验收 / Official AWQ](https://github.com/tobecsw/Thor-Tela/blob/main/BENCHMARK.md#official-nvfp4-awq--%E5%AE%98%E6%96%B9-awq-%E5%AE%9E%E6%9C%BA%E9%AA%8C%E6%94%B6) | 官方权重真实生成 / Official weight generation · 55.270 s warm |
 | 2026-12-31 | [Latest source / 最新源码](https://github.com/tobecsw/Thor-Tela/blob/main/ELASTIC-RESIDENCY.md) | 双常驻与跨层性能基线 / Elastic residency and integrated benchmark · [实测 / Measured](https://github.com/tobecsw/Thor-Tela/blob/main/BENCHMARK.md) |
 | 2026-12-31 | [Native Serve](https://github.com/tobecsw/Thor-H3/commit/fefe76037db6bc8125eeba093b2873c4c6e37ea8) | 原生常驻体系 / integrated validation |
@@ -110,7 +114,7 @@ Follow the **[complete bilingual setup guide](https://github.com/tobecsw/Thor-Fo
 4. Connect native Studio, launch the local web UI and validate a short render.
 5. Maintain each layer independently, validating affected paths when upstream changes.
 
-The clone commands fetch adapter source, not the complete runtime, upstream applications or model weights. Use actual local paths from the guide. Do not overwrite a working production environment. Use the current pinned 0.6.3 external patches and the matching Studio guide for source builds. The published R4/R5 tags remain the historical installation path.
+The clone commands fetch adapter source, not the complete runtime, upstream applications or model weights. Use actual local paths from the guide. Do not overwrite a working production environment. Use the current pinned 0.6.3 external patches and the matching Studio guide for source builds. The signed 0.6.3 R6 package is the current prebuilt path; R4/R5 remain historical rollback references.
 
 ## 致谢 / Acknowledgments
 
