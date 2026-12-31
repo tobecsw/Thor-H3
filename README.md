@@ -5,7 +5,7 @@
 
 **NVIDIA THOR-U · 完整本地AI创作平台 / Complete local AI creation platform.** 从原生基础环境、H3引擎到可视化Studio，把模型部署、快速成片、生图、视觉交互、资源管理和维护连成一条工作流。
 
-**2026-12-31 最新源码与实机 / Latest source and hardware validation:** Tela 0.6.3 主DiT与文本弹性双常驻，热成片 **54.247 s**，连续1024²/2步生图 **13.548 s**。 [唯一性能基线 / Benchmark](https://github.com/tobecsw/Thor-Tela/blob/main/BENCHMARK.md) · [安装 / Setup](https://github.com/tobecsw/Thor-Foundation/blob/main/GETTING-STARTED.md).
+**2026-12-31 最新源码与实机 / Latest source and hardware validation:** Tela 0.6.3 官方 NVFP4 AWQ + cuDNN 9.29，768×448/124f/8步/立体声热成片 **53.589 s**；历史弹性双常驻基线热成片 **54.247 s**、连续1024²/2步生图 **13.548 s**。 [唯一性能基线 / Benchmark](https://github.com/tobecsw/Thor-Tela/blob/main/BENCHMARK.md) · [安装 / Setup](https://github.com/tobecsw/Thor-Foundation/blob/main/GETTING-STARTED.md).
 
 - **原生加速 / Native performance:** 上游 Tela、SM110a、INT8 DiT、cuDNN/cuBLASLt 快路径和受控跨任务常驻。
 - **创作 / Create:** 静图、视频、立体声音轨与参考图，日常单次采样，超分/二采按需使用。
