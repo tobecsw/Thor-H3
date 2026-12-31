@@ -16,12 +16,14 @@
 
 | 日期 / Date | 版本 / Version or source | 主要进展 / Highlights |
 |---|---|---|
-| 2026-12-31 | [Latest source / 最新源码](https://github.com/tobecsw/Thor-Tela/blob/main/ELASTIC-RESIDENCY.md) | 双常驻与跨层性能基线 / Elastic residency and integrated benchmark |
+| 2026-12-31 | [Latest source / 最新源码](https://github.com/tobecsw/Thor-Tela/blob/main/ELASTIC-RESIDENCY.md) | 双常驻与跨层性能基线 / Elastic residency and integrated benchmark · [实测 / Measured](https://github.com/tobecsw/Thor-Tela/blob/main/BENCHMARK.md) |
 | 2026-12-31 | [Native Serve](https://github.com/tobecsw/Thor-H3/commit/fefe76037db6bc8125eeba093b2873c4c6e37ea8) | 原生常驻体系 / integrated validation |
 | 2026-12-30 | [R5 external stack](https://github.com/tobecsw/Thor-H3/commit/6bfef86fb9756d62a98e8b43db8381a4382ae407) | R3–R5配套演进 / coordinated evolution |
 | 2026-12-18 | [0.5.24 + 0.5.3](https://github.com/tobecsw/Thor-H3/commit/d5b95831d04bcca73b39485c07031af2d5f8a537) | 原生视频创作预览 / Native preview |
 | 2026-12-13 | [Project hub](https://github.com/tobecsw/Thor-H3/commit/63757f7597698496d99ed3c9850b629279101854) | 统一项目入口 / Unified three-layer hub |
 
+
+维护记录格式 / Update-record format: 日期 · 版本或提交链接 · 修改内容 · 实测性能（仅有实测时，链接唯一基线）。 / Date · version/commit · changes · measured performance when available (link the single benchmark).
 
 **极简维护 · 能力解锁 · 性能调优**
 **Minimal Maintenance · Capability Unlocking · Performance Tuning**
